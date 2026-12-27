@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoreFlow | مدیریت هوشمند انبار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">S</span>
+        <span><b>StoreFlow</b><small>WAREHOUSE SYSTEM</small></span>
+      </a>
+
+      <div class="side-label">منوی اصلی</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="/"><span>▦</span> داشبورد</a>
+        <a class="nav-link" href="/products"><span>▤</span> مدیریت کالاها</a>
+        <a class="nav-link" href="/warehouses"><span>▥</span> انبارها</a>
+        <a class="nav-link" href="/locations"><span>⌖</span> موقعیت‌های انبار</a>
+        <a class="nav-link" href="/operations"><span>⇄</span> عملیات انبار</a>
+        <a class="nav-link" href="/transactions"><span>↻</span> تراکنش‌ها</a>
+      </nav>
+
+      <div class="side-label">مدیریت</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="/suppliers"><span>♧</span> تأمین‌کنندگان</a>
+        <a class="nav-link" href="/reports"><span>▥</span> گزارش‌ها</a>
+        <a class="nav-link" href="/users"><span>♙</span> کاربران</a>
+        <a class="nav-link" href="/settings"><span>⚙</span> تنظیمات</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="online-dot"></div>
+        <div><b>StoreFlow Workspace</b><small>محیط مدیریت انبار</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو">☰</button>
+          <div>
+            <div class="eyebrow">مدیریت هوشمند زنجیره تأمین</div>
+            <h1>داشبورد عملیاتی</h1>
+          </div>
+        </div>
+        <div class="topbar-left">
+          <span class="today" id="today"></span>
+          <div class="user-chip"><span class="avatar">N</span><span><b>مدیر سیستم</b><small>مدیر انبار</small></span></div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="welcome-tag"><span class="pulse"></span> نمای زنده انبار</div>
+          <h2>همه‌چیز در جریان است<span>.</span></h2>
+          <p>تصویری یکپارچه از موجودی، کالاها و عملیات انبار شما.</p>
+        </div>
+        <button class="primary-btn" id="openProductModal"><span>＋</span> افزودن کالای جدید</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card stat-blue">
+          <div class="stat-top"><span>تعداد کالاها</span><span class="stat-icon">▤</span></div>
+          <div class="stat-number" id="productCount">—</div>
+          <div class="stat-foot">محصول ثبت‌شده در سیستم</div>
+          <div class="stat-decoration"></div>
+        </article>
+        <article class="stat-card stat-green">
+          <div class="stat-top"><span>موجودی کل</span><span class="stat-icon">▦</span></div>
+          <div class="stat-number" id="totalStock">—</div>
+          <div class="stat-foot">تعداد واحد کالا در انبار</div>
+          <div class="stat-decoration"></div>
+        </article>
+        <article class="stat-card stat-purple">
+          <div class="stat-top"><span>ارزش موجودی</span><span class="stat-icon">◈</span></div>
+          <div class="stat-number stat-money" id="inventoryValue">—</div>
+          <div class="stat-foot">بر اساس قیمت ثبت‌شده کالاها</div>
+          <div class="stat-decoration"></div>
+        </article>
+        <article class="stat-card stat-orange">
+          <div class="stat-top"><span>موجودی کم</span><span class="stat-icon">!</span></div>
+          <div class="stat-number" id="lowStockCount">—</div>
+          <div class="stat-foot">کالا با موجودی ۵ یا کمتر</div>
+          <div class="stat-decoration"></div>
+        </article>
+      </section>
+
+      <section class="visual-grid">
+        <article class="warehouse-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">WAREHOUSE OVERVIEW</span><h3>نمای زنده انبار</h3></div>
+            <span class="live-label"><i></i> LIVE VIEW</span>
+          </div>
+
+          <div class="warehouse-scene">
+            <div class="scene-glow"></div>
+            <div class="scene-grid"></div>
+            <div class="scene-label label-a">ZONE A <b>ذخیره‌سازی</b></div>
+            <div class="scene-label label-b">ZONE B <b>آماده‌سازی</b></div>
+
+            <svg class="warehouse-svg" viewBox="0 0 760 390" role="img" aria-label="تصویر متحرک انبار ایزومتریک">
+              <defs>
+                <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e5f1ff"/>
+                  <stop offset="1" stop-color="#c9e0f6"/>
+                </linearGradient>
+                <linearGradient id="rackFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4288bd"/>
+                  <stop offset="1" stop-color="#23547f"/>
+                </linearGradient>
+                <linearGradient id="rackSide" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#74b4d9"/>
+                  <stop offset="1" stop-color="#397aa8"/>
+                </linearGradient>
+                <filter id="softShadow"><feGaussianBlur stdDeviation="7"/></filter>
+              </defs>
+
+              <!-- floor -->
+              <polygon points="380,55 700,220 380,375 60,210" fill="url(#floorGrad)" stroke="#b5d3ec" stroke-width="2"/>
+              <path d="M125 242 L380 372 M190 210 L445 340 M255 177 L510 307 M320 145 L575 275 M385 112 L640 242" stroke="#b5d4eb" stroke-width="1.5" opacity=".8"/>
+              <path d="M125 242 L445 82 M190 275 L510 115 M255 308 L575 148 M320 340 L640 180" stroke="#b5d4eb" stroke-width="1.5" opacity=".8"/>
+
+              <!-- rack shadows -->
+              <ellipse cx="300" cy="210" rx="150" ry="25" fill="#6d9fc4" opacity=".2" filter="url(#softShadow)"/>
+              <ellipse cx="520" cy="245" rx="100" ry="20" fill="#6d9fc4" opacity=".18" filter="url(#softShadow)"/>
+
+              <!-- left shelving -->
+              <g class="rack rack-one">
+                <polygon points="120,102 255,170 255,285 120,218" fill="url(#rackSide)" stroke="#28618d" stroke-width="2"/>
+                <polygon points="255,170 310,142 310,255 255,285" fill="#23577f" stroke="#1e4b70" stroke-width="2"/>
+                <path d="M120 140 L255 208 L310 180 M120 179 L255 247 L310 219 M120 218 L255 285" fill="none" stroke="#d7efff" stroke-width="6"/>
+                <path d="M139 111 L139 228 M178 130 L178 248 M218 151 L218 267 M255 170 L255 285" stroke="#e1f3ff" stroke-width="5"/>
+                <g class="boxes">
+                  <polygon points="145,116 174,130 174,151 145,137" fill="#f3b85e"/>
+                  <polygon points="180,134 210,149 210,171 180,156" fill="#78c5a3"/>
+                  <polygon points="218,153 244,166 244,188 218,175" fill="#f3b85e"/>
+                  <polygon points="145,155 174,170 174,192 145,177" fill="#78c5a3"/>
+                  <polygon points="180,174 210,189 210,211 180,196" fill="#f3b85e"/>
+                  <polygon points="218,193 244,206 244,228 218,215" fill="#9b9be0"/>
+                  <polygon points="145,194 174,209 174,231 145,216" fill="#9b9be0"/>
+                  <polygon points="180,213 210,228 210,250 180,235" fill="#78c5a3"/>
+                </g>
+              </g>
+
+              <!-- rear shelving -->
+              <g class="rack rack-two">
+                <polygon points="350,75 470,135 470,250 350,190" fill="#4d91bf" stroke="#28618d" stroke-width="2"/>
+                <polygon points="470,135 520,110 520,225 470,250" fill="#275b82" stroke="#1e4b70" stroke-width="2"/>
+                <path d="M350 113 L470 173 L520 148 M350 151 L470 211 L520 186 M350 190 L470 250" fill="none" stroke="#d7efff" stroke-width="6"/>
+                <path d="M370 85 L370 200 M410 105 L410 220 M450 125 L450 240" stroke="#d7efff" stroke-width="5"/>
+                <polygon points="380,91 407,104 407,125 380,112" fill="#f3b85e"/>
+                <polygon points="417,110 445,124 445,145 417,131" fill="#78c5a3"/>
+                <polygon points="380,130 407,144 407,165 380,151" fill="#9b9be0"/>
+                <polygon points="417,150 445,164 445,185 417,171" fill="#f3b85e"/>
+              </g>
+
+              <!-- conveyor -->
+              <g class="conveyor">
+                <polygon points="390,265 520,199 650,265 520,332" fill="#345e7e"/>
+                <polygon points="390,257 520,191 650,257 520,323" fill="#7faac7" stroke="#315f83" stroke-width="3"/>
+                <path d="M410 257 L520 313 L630 257 M430 247 L520 293 L610 247 M450 237 L520 273 L590 237" fill="none" stroke="#d9efff" stroke-width="3" stroke-dasharray="9 8"/>
+                <g class="conveyor-box">
+                  <polygon points="475,224 505,209 535,224 505,240" fill="#f3b85e"/>
+                  <polygon points="475,224 505,240 505,267 475,251" fill="#d58d35"/>
+                  <polygon points="505,240 535,224 535,251 505,267" fill="#bb7629"/>
+                </g>
+              </g>
+
+              <!-- forklift -->
+              <g class="forklift">
+                <ellipse cx="285" cy="305" rx="62" ry="13" fill="#477ca0" opacity=".2"/>
+                <g class="forklift-body">
+                  <polygon points="225,264 276,238 337,269 286,297" fill="#f0a638" stroke="#b87520" stroke-width="2"/>
+                  <polygon points="225,264 286,297 286,321 225,289" fill="#d58a27"/>
+                  <polygon points="286,297 337,269 337,293 286,321" fill="#b97520"/>
+                  <polygon points="250,245 279,230 308,245 279,261" fill="#d8efff" stroke="#b87520" stroke-width="2"/>
+                  <path d="M250 245 L250 278 M279 261 L279 292 M308 245 L308 278" stroke="#b87520" stroke-width="4"/>
+                  <path d="M308 245 L308 205 L317 205 L317 278" stroke="#405a6b" stroke-width="7" fill="none"/>
+                  <path d="M317 278 L357 298" stroke="#405a6b" stroke-width="5"/>
+                  <path d="M317 288 L353 306" stroke="#405a6b" stroke-width="4"/>
+                  <circle cx="248" cy="293" r="13" fill="#263e50"/><circle cx="248" cy="293" r="5" fill="#a8bfce"/>
+                  <circle cx="316" cy="305" r="13" fill="#263e50"/><circle cx="316" cy="305" r="5" fill="#a8bfce"/>
+                  <circle cx="278" cy="249" r="8" fill="#31556e"/>
+                </g>
+                <g class="forklift-load">
+                  <polygon points="322,192 347,179 372,192 347,205" fill="#f1bc69"/>
+                  <polygon points="322,192 347,205 347,228 322,215" fill="#d8943f"/>
+                  <polygon points="347,205 372,192 372,215 347,228" fill="#bf7c2d"/>
+                </g>
+              </g>
+
+              <!-- route lights -->
+              <path class="route-line" d="M100 315 Q190 350 280 320 T470 300 T640 250" fill="none" stroke="#28b7a0" stroke-width="3" stroke-dasharray="7 9"/>
+              <circle class="route-dot dot-one" cx="100" cy="315" r="5" fill="#24b99f"/>
+              <circle class="route-dot dot-two" cx="470" cy="300" r="5" fill="#24b99f"/>
+              <circle class="route-dot dot-three" cx="640" cy="250" r="5" fill="#24b99f"/>
+            </svg>
+
+            <div class="scene-caption"><span class="caption-pulse"></span> شبیه‌سازی بصری جریان کالا در انبار</div>
+          </div>
+          <div class="scene-legend">
+            <span><i class="legend-blue"></i> قفسه‌های ذخیره‌سازی</span>
+            <span><i class="legend-orange"></i> جابه‌جایی کالا</span>
+            <span><i class="legend-green"></i> مسیر عملیات</span>
+          </div>
+        </article>
+
+        <aside class="operations-panel">
+          <div class="panel-heading"><div><span class="section-kicker">QUICK ACTIONS</span><h3>عملیات انبار</h3></div></div>
+          <a class="operation-card receive" href="/operations?type=receive">
+            <span class="operation-icon">↓</span><span><b>ورود کالا</b><small>ثبت کالای ورودی</small></span><span class="operation-arrow">←</span>
+          </a>
+          <a class="operation-card issue" href="/operations?type=issue">
+            <span class="operation-icon">↑</span><span><b>خروج کالا</b><small>ثبت کالای خروجی</small></span><span class="operation-arrow">←</span>
+          </a>
+          <a class="operation-card transfer" href="/operations?type=transfer">
+            <span class="operation-icon">⇄</span><span><b>انتقال کالا</b><small>انتقال بین موقعیت‌ها</small></span><span class="operation-arrow">←</span>
+          </a>
+          <div class="operations-note"><span>✦</span> عملیات با انتخاب هر گزینه قابل پیگیری است.</div>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="data-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">RECENT INVENTORY</span><h3>آخرین کالاهای ثبت‌شده</h3></div>
+            <a href="/products" class="text-link">مشاهده همه ←</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>نام کالا</th><th>دسته‌بندی</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th></tr></thead>
+              <tbody id="productsTable"><tr><td colspan="5" class="empty-state">در حال دریافت اطلاعات...</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="alerts-panel">
+          <div class="panel-heading">
+            <div><span class="section-kicker">INVENTORY ALERTS</span><h3>هشدارهای موجودی</h3></div>
+            <span class="alert-count" id="alertCount">۰</span>
+          </div>
+          <div id="lowStockList" class="low-stock-list"><div class="empty-state">در حال بررسی موجودی...</div></div>
+        </article>
+      </section>
+
+      <footer class="footer"><span>StoreFlow</span> · سامانه مدیریت هوشمند انبار <span class="footer-dot">●</span> طراحی‌شده برای مدیریت دقیق‌تر</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal-card">
+      <div class="modal-heading"><div><span class="section-kicker">NEW INVENTORY ITEM</span><h3>افزودن کالای جدید</h3></div><button class="modal-close" id="closeProductModal">×</button></div>
+      <form id="productForm">
+        <label>نام کالا<input name="name" required placeholder="مثلاً لپ‌تاپ"></label>
+        <label>دسته‌بندی<input name="category" placeholder="مثلاً تجهیزات دیجیتال"></label>
+        <div class="form-row">
+          <label>قیمت<input name="price" type="number" min="0" required placeholder="۰"></label>
+          <label>موجودی<input name="stock" type="number" min="0" required placeholder="۰"></label>
+        </div>
+        <p class="form-message" id="formMessage"></p>
+        <button class="primary-btn submit-btn" type="submit">ثبت کالا</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="data-panel section-page">
+  <div class="section-illustration">
+    <div class="section-illustration-icon">{{ page_icon }}</div>
+    <div>
+      <span class="section-kicker">STOREFLOW MODULE</span>
+      <h3>{{ page_title }}</h3>
+      <p>{{ page_description }}</p>
+    </div>
+  </div>
+
+  {% if items %}
+  <div class="section-items">
+    {% for item in items %}
+    <article class="section-item">
+      <div class="section-item-icon">{{ item.symbol }}</div>
+      <div class="section-item-info">
+        <b>{{ item.title }}</b>
+        <small>{{ item.detail }}</small>
+      </div>
+      <span class="section-item-status">{{ item.status }}</span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="module-empty">
+    <div class="empty-symbol">✦</div>
+    <h3>ماژول {{ page_title }} آماده توسعه است</h3>
+    <p>ساختار صفحه ایجاد شده؛ برای نمایش اطلاعات واقعی باید مدل داده، API و منطق این بخش پیاده‌سازی شود.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,56 @@
+name: StoreFlow CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build and Validate
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: 04_application
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m compileall -q app
+
+      - name: Prepare env and self-signed certificate
+        run: |
+          cp .env.example .env
+          mkdir -p nginx/ssl
+          openssl req -x509 -nodes -newkey rsa:2048 -days 1 \
+            -keyout nginx/ssl/selfsigned.key \
+            -out nginx/ssl/selfsigned.crt \
+            -subj "/CN=localhost"
+
+      - name: Build and start services
+        run: docker compose up -d --build --wait
+
+      - name: Smoke test
+        run: curl -kf --retry 10 --retry-delay 3 --retry-all-errors https://localhost/health
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop services
+        if: always()
+        run: docker compose down -v

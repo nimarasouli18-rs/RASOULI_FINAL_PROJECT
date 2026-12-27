@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block page_action %}
+<button class="primary-btn" id="openProductModal">＋ افزودن کالا</button>
+{% endblock %}
+
+{% block content %}
+<section class="stats-grid">
+  <article class="stat-card stat-blue">
+    <div class="stat-top">تعداد کالاها</div>
+    <div class="stat-number" id="productCount">—</div>
+    <div class="stat-foot">محصول ثبت‌شده</div>
+  </article>
+  <article class="stat-card stat-green">
+    <div class="stat-top">موجودی کل</div>
+    <div class="stat-number" id="totalStock">—</div>
+    <div class="stat-foot">تعداد واحد کالا</div>
+  </article>
+  <article class="stat-card stat-orange">
+    <div class="stat-top">موجودی کم</div>
+    <div class="stat-number" id="lowStockCount">—</div>
+    <div class="stat-foot">موجودی ۵ یا کمتر</div>
+  </article>
+</section>
+
+<section class="data-panel" style="margin-top:20px">
+  <div class="panel-heading">
+    <div><span class="section-kicker">PRODUCT INVENTORY</span><h3>فهرست کالاها</h3></div>
+    <input id="productSearch" placeholder="جست‌وجوی نام کالا..." style="max-width:230px;padding:10px;border:1px solid #e3ebf1;border-radius:9px">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>نام کالا</th><th>دسته‌بندی</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+      <tbody id="productsTable"><tr><td colspan="6" class="empty-state">در حال دریافت اطلاعات...</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="productModal">
+  <div class="modal-card">
+    <div class="modal-heading">
+      <div><span class="section-kicker">NEW INVENTORY ITEM</span><h3>افزودن کالای جدید</h3></div>
+      <button class="modal-close" id="closeProductModal">×</button>
+    </div>
+    <form id="productForm">
+      <label>نام کالا<input name="name" required placeholder="نام کالا"></label>
+      <label>دسته‌بندی<input name="category" placeholder="دسته‌بندی"></label>
+      <div class="form-row">
+        <label>قیمت<input name="price" type="number" min="0" required></label>
+        <label>موجودی<input name="stock" type="number" min="0" required></label>
+      </div>
+      <p class="form-message" id="formMessage"></p>
+      <button class="primary-btn submit-btn" type="submit">ثبت کالا</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/products.js"></script>
+{% endblock %}

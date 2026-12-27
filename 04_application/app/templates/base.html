@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }} | StoreFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark">S</span>
+      <span><b>StoreFlow</b><small>WAREHOUSE SYSTEM</small></span>
+    </a>
+    <div class="side-label">منوی اصلی</div>
+    <nav class="side-nav">
+      <a class="nav-link {% if active_page == 'dashboard' %}active{% endif %}" href="/"><span>▦</span> داشبورد</a>
+      <a class="nav-link {% if active_page == 'products' %}active{% endif %}" href="/products"><span>▤</span> مدیریت کالاها</a>
+      <a class="nav-link {% if active_page == 'warehouses' %}active{% endif %}" href="/warehouses"><span>▥</span> انبارها</a>
+      <a class="nav-link {% if active_page == 'locations' %}active{% endif %}" href="/locations"><span>⌖</span> موقعیت‌های انبار</a>
+      <a class="nav-link {% if active_page == 'operations' %}active{% endif %}" href="/operations"><span>⇄</span> عملیات انبار</a>
+      <a class="nav-link {% if active_page == 'transactions' %}active{% endif %}" href="/transactions"><span>↻</span> تراکنش‌ها</a>
+    </nav>
+    <div class="side-label">مدیریت</div>
+    <nav class="side-nav">
+      <a class="nav-link {% if active_page == 'suppliers' %}active{% endif %}" href="/suppliers"><span>♧</span> تأمین‌کنندگان</a>
+      <a class="nav-link {% if active_page == 'reports' %}active{% endif %}" href="/reports"><span>▥</span> گزارش‌ها</a>
+      <a class="nav-link {% if active_page == 'users' %}active{% endif %}" href="/users"><span>♙</span> کاربران</a>
+      <a class="nav-link {% if active_page == 'settings' %}active{% endif %}" href="/settings"><span>⚙</span> تنظیمات</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="online-dot"></div>
+      <div><b>StoreFlow Workspace</b><small>محیط مدیریت انبار</small></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-right">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+          <div class="eyebrow">مدیریت هوشمند زنجیره تأمین</div>
+          <h1>{{ page_title }}</h1>
+        </div>
+      </div>
+      <div class="topbar-left">
+        <span class="today" id="today"></span>
+        <div class="user-chip"><span class="avatar">N</span><span><b>مدیر سیستم</b><small>مدیر انبار</small></span></div>
+      </div>
+    </header>
+
+    <section class="welcome-row">
+      <div>
+        <div class="welcome-tag"><span class="pulse"></span> STORE­FLOW WORKSPACE</div>
+        <h2>{{ page_title }}<span>.</span></h2>
+        <p>{{ page_subtitle }}</p>
+      </div>
+      {% block page_action %}{% endblock %}
+    </section>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer"><span>StoreFlow</span> · سامانه مدیریت هوشمند انبار</footer>
+  </main>
+</div>
+<script src="/static/js/pages.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
