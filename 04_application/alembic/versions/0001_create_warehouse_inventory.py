@@ -12,6 +12,17 @@ depends_on = None
 
 
 def upgrade():
+    if not sa.inspect(op.get_bind()).has_table("products"):
+        op.create_table(
+            "products",
+            sa.Column("id", sa.Integer(), primary_key=True),
+            sa.Column("name", sa.String(100), nullable=False, unique=True),
+            sa.Column("price", sa.Float(), nullable=False),
+            sa.Column("stock", sa.Integer(), nullable=False),
+            sa.Column("category", sa.String(100), nullable=True),
+        )
+        op.create_index("ix_products_id", "products", ["id"])
+
     op.create_table(
         "warehouses",
         sa.Column("id", sa.Integer(), primary_key=True),

@@ -45,7 +45,9 @@ jobs:
         run: docker compose up -d --build --wait
 
       - name: Smoke test
-        run: curl -kf --retry 10 --retry-delay 3 --retry-all-errors https://localhost/health
+        run: |
+          curl -kf --retry 10 --retry-delay 3 --retry-all-errors https://localhost/health
+          curl -kf https://localhost/api/products
 
       - name: Show logs on failure
         if: failure()
