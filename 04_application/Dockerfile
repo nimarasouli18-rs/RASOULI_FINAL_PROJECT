@@ -12,6 +12,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Application code
 COPY app/ ./app/
 
+COPY alembic.ini ./alembic.ini
+COPY alembic/ ./alembic/
+
 # Non-root user + writable data directory for SQLite
 RUN useradd --create-home appuser \
     && mkdir -p /app/data \
