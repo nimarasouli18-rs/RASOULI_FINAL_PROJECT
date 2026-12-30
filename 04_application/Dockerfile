@@ -24,8 +24,8 @@ COPY alembic/ ./alembic/
 
 # Create non-root user and prepare writable directory
 # Create non-root user and prepare writable directory
-RUN mkdir -p /app/data \
-    && chown appuser:appuser /app/data
+RUN useradd --create-home appuser \
+    && mkdir -p /app/data && chown -R appuser:appuser /app
 
 USER appuser
 # Run application as non-root
