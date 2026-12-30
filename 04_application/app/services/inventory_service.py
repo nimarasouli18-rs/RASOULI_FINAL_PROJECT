@@ -109,6 +109,7 @@ def execute_stock_operation(
             destination_inventory.quantity += operation.quantity
 
         # Keep the legacy product stock field synchronized.
+        db.flush()
         total_stock = db.execute(
             select(func.coalesce(func.sum(Inventory.quantity), 0))
             .where(Inventory.product_id == product.id)
